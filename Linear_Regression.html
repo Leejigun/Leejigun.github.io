@@ -1,286 +1,62 @@
-<!-- footer도 여기에 있음 -->
-
-
-<!DOCTYPE html>
-<html>
-<head>
-
-    <!-- Document Settings -->
-    <meta charset="utf-8" />
-    <meta http-equiv="X-UA-Compatible" content="IE=edge" />
-
-    <!-- Base Meta -->
-    <!-- iOS-tip 이라고 태그를 만들었으면 post에서는 iOS tip 이라고 태그를 줘야한다. -->
-<!-- dynamically fixing the title for tag/author pages -->
-
-
-
-    <title>Linear Regression</title>
-    <meta name="HandheldFriendly" content="True" />
-    <meta name="viewport" content="width=device-width, initial-scale=1.0" />
-    <!-- Styles'n'Scripts -->
-    <link rel="stylesheet" type="text/css" href="/assets/built/screen.css" />
-    <link rel="stylesheet" type="text/css" href="/assets/built/screen.edited.css" />
-    <link rel="stylesheet" type="text/css" href="/assets/built/syntax.css" />
-    <!-- highlight.js -->
-    <link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/highlight.js/9.12.0/styles/default.min.css">
-    <style>.hljs { background: none; }</style>
-
-    <!-- This tag outputs SEO meta+structured data and other important settings -->
-    <meta name="description" content="머신러닝의 Linear Regression" />
-    <link rel="shortcut icon" href="https://leejigun.github.io/assets/images/blog-icon.png" type="image/png" />
-    <link rel="canonical" href="https://leejigun.github.io/Linear_Regression" />
-    <meta name="referrer" content="no-referrer-when-downgrade" />
-
-     <!--title below is coming from _includes/dynamic_title-->
-    <meta property="og:site_name" content="iOS 삽질 블로그" />
-    <meta property="og:type" content="website" />
-    <meta property="og:title" content="Linear Regression" />
-    <meta property="og:description" content="Linear Regression 강좌 선형 회귀 우리가 몇시간을 공부하면 어느 정도의 성적을 얻게 될것인가 예측한다고 가정하자. 0 ~ 100 점을 예상하는데, 이렇게 범위를 예측하는 경우를 Regression이라 한다. 위와 같은 모델을 학습시킬 데이터를 학습 데이터 ( Training Data ) 라고 한다. 세상에 있는 많은 데이터나 현상들이 이렇게 Linear 한 형태( 선형 )의" />
-    <meta property="og:url" content="https://leejigun.github.io/Linear_Regression" />
-    <meta property="og:image" content="https://leejigun.github.io/assets/images/ml/Linear_Regression/background.png" />
-    <meta property="article:publisher" content="https://www.facebook.com/" />
-    <meta property="article:author" content="https://www.facebook.com/" />
-    <meta property="article:published_time" content="2019-11-26T09:00:01+09:00" />
-    <meta property="article:modified_time" content="2019-11-26T09:00:01+09:00" />
-    <meta property="article:tag" content="Ml" />
-    <meta name="twitter:card" content="summary_large_image" />
-    <meta name="twitter:title" content="Linear Regression" />
-    <meta name="twitter:description" content="Linear Regression 강좌 선형 회귀 우리가 몇시간을 공부하면 어느 정도의 성적을 얻게 될것인가 예측한다고 가정하자. 0 ~ 100 점을 예상하는데, 이렇게 범위를 예측하는 경우를 Regression이라 한다. 위와 같은 모델을 학습시킬 데이터를 학습 데이터 ( Training Data ) 라고 한다. 세상에 있는 많은 데이터나 현상들이 이렇게 Linear 한 형태( 선형 )의" />
-    <meta name="twitter:url" content="https://leejigun.github.io/" />
-    <meta name="twitter:image" content="https://leejigun.github.io/assets/images/ml/Linear_Regression/background.png" />
-    <meta name="twitter:label1" content="Written by" />
-    <meta name="twitter:data1" content="iOS 삽질 블로그" />
-    <meta name="twitter:label2" content="Filed under" />
-    <meta name="twitter:data2" content="Ml" />
-    <meta name="twitter:site" content="@" />
-    <meta name="twitter:creator" content="@" />
-    <meta property="og:image:width" content="1400" />
-    <meta property="og:image:height" content="933" />
-
-    <script type="application/ld+json">
-{
-    "@context": "https://schema.org",
-    "@type": "Website",
-    "publisher": {
-        "@type": "Organization",
-        "name": "iOS 삽질 블로그",
-        "logo": "https://leejigun.github.io/assets/images/blog-icon.png"
-    },
-    "url": "https://leejigun.github.io/Linear_Regression",
-    "image": {
-        "@type": "ImageObject",
-        "url": "https://leejigun.github.io/assets/images/ml/Linear_Regression/background.png",
-        "width": 2000,
-        "height": 666
-    },
-    "mainEntityOfPage": {
-        "@type": "WebPage",
-        "@id": "https://leejigun.github.io/Linear_Regression"
-    },
-    "description": "Linear Regression 강좌 선형 회귀 우리가 몇시간을 공부하면 어느 정도의 성적을 얻게 될것인가 예측한다고 가정하자. 0 ~ 100 점을 예상하는데, 이렇게 범위를 예측하는 경우를 Regression이라 한다. 위와 같은 모델을 학습시킬 데이터를 학습 데이터 ( Training Data ) 라고 한다. 세상에 있는 많은 데이터나 현상들이 이렇게 Linear 한 형태( 선형 )의"
-}
-    </script>
-
-    <!-- <script type="text/javascript" src="https://demo.ghost.io/public/ghost-sdk.min.js?v=724281a32e"></script>
-    <script type="text/javascript">
-    ghost.init({
-    	clientId: "ghost-frontend",
-    	clientSecret: "f84a07a72b17"
-    });
-    </script> -->
-
-    <meta name="generator" content="Jekyll 3.6.2" />
-    <link rel="alternate" type="application/rss+xml" title="Linear Regression" href="/feed.xml" />
-
-
-</head>
-<body class="post-template">
-
-    <div class="site-wrapper">
-        <!-- All the main content gets inserted here, index.hbs, post.hbs, etc -->
-
-        <!-- HTML elements for search -->
-
-        <!-- default -->
-
-<!-- The tag above means: insert everything in this file
-into the {body} of the default.hbs template -->
-
-<header class="site-header outer">
-    <div class="inner">
-        <!-- 네비게이션 바 -->
-<nav class="site-nav">
-    <div class="site-nav-left">
-        
-            
-                <a class="site-nav-logo" href="https://leejigun.github.io/"><img src="/assets/images/blog-icon.png" alt="iOS 삽질 블로그" /></a>
-            
-        
-        
-            <!-- 여기서 navigation 에 표시할 이이템 추가 -->
-<ul class="nav" role="menu">
-    <li class="nav-home" role="menuitem"><a href="/">Home</a></li>
-    <li class="nav-about" role="menuitem"><a href="/about/">About</a></li>
-    <li class="nav-getting-started" role="menuitem"><a href="/tag/ios/">iOS</a></li>
-    <li class="nav-getting-started" role="menuitem"><a href="/tag/watchos/">watchOS</a></li>
-    <li class="nav-getting-started" role="menuitem"><a href="/tag/rxswift/">RxSwift</a></li>
-    <li class="nav-getting-started" role="menuitem"><a href="/tag/swiftui/">swiftui</a></li>
-    <li class="nav-getting-started" role="menuitem"><a href="/tag/project/">project</a></li>
-    <li class="nav-getting-started" role="menuitem"><a href="/tag/ml/">ML</a></li>
-    <li class="nav-getting-started" role="menuitem"><a href="/tag/cs/">CS</a></li>
-    <li class="nav-getting-started" role="menuitem"><a href="/tag/flutter/">flutter</a></li>
-    <li class="nav-try-ghost" role="menuitem"><a href="https://github.com/Leejigun">github</a></li>
-    <li class="nav-try-ghost" role="menuitem"><a href="https://leejigun.notion.site/d96873c479d049cbb3f2476aa7990347?v=84936e8007664a6daaa211463819028d">notion</a></li>
-    <li class="nav-try-ghost" role="menuitem"><a href="/search.html">Search</a></li>
-</ul>
-
-        
-    </div>
-    <div class="site-nav-right">
-        <div class="social-links">
-            
-            
-        </div>
-        
-    </div>
-</nav>
-
-    </div>
-</header>
-
-<!-- Everything inside the #post tags pulls data from the post -->
-<!-- #post -->
-
-<main id="site-main" class="site-main outer" role="main">
-    <div class="inner">
-
-        <article class="post-full post tag-getting-started ">
-
-            <header class="post-full-header">
-                <section class="post-full-meta">
-                    <time class="post-full-meta-date" datetime="26 November 2019">26 November 2019</time>
-                    
-                        <span class="date-divider">/</span>
-                        
-                            
-                               <a href='/tag/ml/'>ML</a>
-                            
-                        
-                    
-                </section>
-                <h1 class="post-full-title">Linear Regression</h1>
-            </header>
-
-            
-            <figure class="post-full-image" style="background-image: url(/assets/images/ml/Linear_Regression/background.png)">
-            </figure>
-            
-
-            <section class="post-full-content">
-                <div class="kg-card-markdown">
-                    <h1 id="linear-regression">Linear Regression</h1>
-
+<!DOCTYPE html><html lang="ko"><head><meta charSet="utf-8"/><meta name="viewport" content="width=device-width, initial-scale=1"/><link rel="stylesheet" href="/_next/static/chunks/06tobdyxf09gr.css" data-precedence="next"/><link rel="preload" as="script" fetchPriority="low" href="/_next/static/chunks/0uyl-6artxdov.js"/><script src="/_next/static/chunks/084l3_rcometg.js" async=""></script><script src="/_next/static/chunks/2-7ufl9t57dbl.js" async=""></script><script src="/_next/static/chunks/turbopack-27u243h3tbor7.js" async=""></script><script src="/_next/static/chunks/05d2-jqyla4o5.js" async=""></script><script async="" src="https://www.googletagmanager.com/gtag/js?id=G-49WJ9K8VE2"></script><script src="/_next/static/chunks/2v1tjbwihveo6.js" async=""></script><meta name="theme-color" content="#f4f2eb" media="(prefers-color-scheme: light)"/><meta name="theme-color" content="#141413" media="(prefers-color-scheme: dark)"/><title>Linear Regression — Small Batch</title><meta name="description" content="머신러닝의 Linear Regression"/><link rel="canonical" href="https://leejigun.github.io/Linear_Regression"/><meta property="og:title" content="Linear Regression"/><meta property="og:description" content="머신러닝의 Linear Regression"/><meta property="og:url" content="https://leejigun.github.io/Linear_Regression"/><meta property="og:image" content="https://leejigun.github.io/assets/images/ml/Linear_Regression/background.png"/><meta property="og:type" content="article"/><meta property="article:published_time" content="2019-11-26"/><meta name="twitter:card" content="summary_large_image"/><meta name="twitter:title" content="Linear Regression"/><meta name="twitter:description" content="머신러닝의 Linear Regression"/><meta name="twitter:image" content="https://leejigun.github.io/assets/images/ml/Linear_Regression/background.png"/><script>try{var t=localStorage.getItem("theme");if(t)document.documentElement.dataset.theme=t}catch(e){}document.documentElement.classList.add("js")</script><script>window.dataLayer=window.dataLayer||[];function gtag(){dataLayer.push(arguments)}gtag('js',new Date());gtag('config','G-49WJ9K8VE2')</script><script src="/_next/static/chunks/0cz1d0mv5g_q7.js" noModule=""></script></head><body><div hidden=""><!--$--><!--/$--></div><header class="nav"><div class="wrap"><a class="brand" href="/">Small Batch</a><nav class="links" aria-label="주 메뉴"><a href="/projects/">프로젝트</a><a href="/writing/">글</a><a href="/about/">소개</a></nav><button class="theme-btn" aria-label="밝은 테마와 어두운 테마 전환" type="button"><svg width="18" height="18" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" aria-hidden="true"><circle cx="12" cy="12" r="4.2"></circle><path d="M12 2v2.2M12 19.8V22M4.9 4.9l1.6 1.6M17.5 17.5l1.6 1.6M2 12h2.2M19.8 12H22M4.9 19.1l1.6-1.6M17.5 6.5l1.6-1.6"></path></svg></button></div></header><main><article class="read"><div class="post-head"><div class="meta"><time dateTime="2019-11-26">2019.11.26</time><a class="chip" href="/tag/ml/">Machine Learning</a></div><h1>Linear Regression</h1></div><div class="prose"><h1>Linear Regression</h1>
 <ul>
-  <li><a href="https://www.inflearn.com/course/%EA%B8%B0%EB%B3%B8%EC%A0%81%EC%9D%B8-%EB%A8%B8%EC%8B%A0%EB%9F%AC%EB%8B%9D-%EB%94%A5%EB%9F%AC%EB%8B%9D-%EA%B0%95%EC%A2%8C/lecture/3377">강좌</a></li>
+<li><a href="https://www.inflearn.com/course/%EA%B8%B0%EB%B3%B8%EC%A0%81%EC%9D%B8-%EB%A8%B8%EC%8B%A0%EB%9F%AC%EB%8B%9D-%EB%94%A5%EB%9F%AC%EB%8B%9D-%EA%B0%95%EC%A2%8C/lecture/3377">강좌</a></li>
 </ul>
-
-<h2 id="선형-회귀">선형 회귀</h2>
-
+<h2>선형 회귀</h2>
 <p>우리가 몇시간을 공부하면 어느 정도의 성적을 얻게 될것인가 예측한다고 가정하자.</p>
-
 <p>0 ~ 100 점을 예상하는데, 이렇게 범위를 예측하는 경우를 Regression이라 한다.</p>
-
-<p><img src="assets/images/ml/Linear_Regression/Untitled.png" alt="Linear%20Regression/Untitled.png" /></p>
-
+<p><img src="/assets/images/ml/Linear_Regression/Untitled.png" alt="Linear%20Regression/Untitled.png" loading="lazy"></p>
 <p>위와 같은 모델을 학습시킬 데이터를 학습 데이터 ( Training Data ) 라고 한다.</p>
-
 <p>세상에 있는 많은 데이터나 현상들이 이렇게 Linear 한 형태( 선형 )의 모습을 취하고 있다.  가장 적절한 선을 찾아 나가는 과정이 Linear Regression 학습 방법 입니다.</p>
-
-<p><img src="assets/images/ml/pandas/Untitled 1.png" alt="assets/images/ml/pandas/Untitled 1.png" /></p>
-
+<p><img src="/assets/images/ml/pandas/Untitled%201.png" alt="assets/images/ml/pandas/Untitled 1.png" loading="lazy"></p>
 <p>그럼 가장 적절한 선은 어떻게 찾아야할까?</p>
-
 <p>선과 실제 데이터의 차이를 손실이라 하는데 이 손실을 찾는 방법을 Cost function이라한다.</p>
-
 <p>실제 데이터와 예측값 사이의 차이를 제곱한다. 제곱을 함으로써 음수값도 양수 값으로 만들 수 있다. if문으로 음수일 때 -1을 곱하는 방식을 취하지 않는 이유는 모든 값에 if문을 돌리면 엄청나게 리소스가 낭비된다.</p>
-
-<p><img src="assets/images/ml/pandas/Untitled 2.png" alt="assets/images/ml/pandas/Untitled 2.png" /></p>
-
+<p><img src="/assets/images/ml/pandas/Untitled%202.png" alt="assets/images/ml/pandas/Untitled 2.png" loading="lazy"></p>
 <p>모든 손실값의 제곱 데이터를 합치고 갯수로 나눠서 손실의 평균을 낸다.</p>
-
-<h2 id="실습">실습</h2>
-
+<h2>실습</h2>
 <p>주어진 x 값에 대한 예측</p>
-
 <p>예측 값과 실제 값 사이의 차</p>
-
 <p>학습을 한다는 것은 이 실손을 최소화 하는 과정</p>
-
-<p><img src="assets/images/ml/pandas/Untitled 3.png" alt="assets/images/ml/pandas/Untitled 3.png" /></p>
-
+<p><img src="/assets/images/ml/pandas/Untitled%203.png" alt="assets/images/ml/pandas/Untitled 3.png" loading="lazy"></p>
 <p>3가지 단계로 진행할 것</p>
-
 <ol>
-  <li>그래프를 만들고</li>
-  <li>그래프를 실행시키고</li>
-  <li>그 래프에 값을 업데이트한다.</li>
+<li>그래프를 만들고</li>
+<li>그래프를 실행시키고</li>
+<li>그 래프에 값을 업데이트한다.</li>
 </ol>
-
-<p><img src="assets/images/ml/pandas/Untitled 4.png" alt="assets/images/ml/pandas/Untitled 4.png" /></p>
-
-<h3 id="1-tf를-사용해-그래프-그리기">1. TF를 사용해 그래프 그리기</h3>
-
+<p><img src="/assets/images/ml/pandas/Untitled%204.png" alt="assets/images/ml/pandas/Untitled 4.png" loading="lazy"></p>
+<h3>1. TF를 사용해 그래프 그리기</h3>
 <p>H(x) = Wx + b 라는 공식을 구현하기 위해서 텐서 플로우에서는 Vriable을 정의한다.</p>
-
-<h3 id="tfvariable">tf.Variable</h3>
-
+<h3>tf.Variable</h3>
 <p>프로그램에 의해 변화하는 공유된 지속 상태를 표현하는 방법입니다.</p>
-
 <p>하나의 Variable은 하나의 텐서를 표현하는데, 텐서값은 텐서의 연산을 수행아여 변경시킬 수 있습니다. 특정한 연산은 (학습) 이 텐서값을 읽고 수정합니다.</p>
-
 <p>tf.Keras 같은 고수준의 라이브러리는 모델 파라미터를 저장하는데 Variable을 사용합니다.</p>
-
-<div class="language-plaintext highlighter-rouge"><div class="highlight"><pre class="highlight"><code>x_train = [1,2,3]
+<pre><code>x_train = [1,2,3]
 y_train = [1,2,3]
 
 w = tf.Variable(tf.random.normal([1]),name = 'weight')
 b = tf.Variable(tf.random.normal([1]), name = 'bias')
-</code></pre></div></div>
-
+</code></pre>
 <p>변수를 만드는데 첫번째 인자로 tf.random.normal([1])를 사용했습니다. 이것의 의미는 이 변수의 Shape 를 표시하는 부분으로 랜덤한 타입의 1차원 변수가 들어간다는 의미입니다.</p>
-
 <p>가정 공식(hypothesis)는 다음과 같습니다.</p>
-
-<div class="language-plaintext highlighter-rouge"><div class="highlight"><pre class="highlight"><code>hypothesis = x_train * w + b
-</code></pre></div></div>
-
+<pre><code>hypothesis = x_train * w + b
+</code></pre>
 <p>그리고 손실 함수는 다음과 같습니다.</p>
-
-<div class="language-plaintext highlighter-rouge"><div class="highlight"><pre class="highlight"><code>const = tf.reduce_mean(tf.square(hypothesis - y_train))
-</code></pre></div></div>
-
+<pre><code>const = tf.reduce_mean(tf.square(hypothesis - y_train))
+</code></pre>
 <p>여기서 reduce_mean은 평균을 내주는 함수입니다.</p>
-
-<div class="language-plaintext highlighter-rouge"><div class="highlight"><pre class="highlight"><code>t = [1,2,3,4]
-tf.reduce_mean(t) =&gt; 2.5
-</code></pre></div></div>
-
+<pre><code>t = [1,2,3,4]
+tf.reduce_mean(t) => 2.5
+</code></pre>
 <p>텐서플로우에는 이런 cost를 minimize - 최소화 해주는 방법으로 GradientDescentOptimizer를 사용해서 손실을 최소화하도록 변수를 수정하게 됩니다.</p>
-
-<p><img src="assets/images/ml/pandas/Untitled 5.png" alt="assets/images/ml/pandas/Untitled 5.png" /></p>
-
+<p><img src="/assets/images/ml/pandas/Untitled%205.png" alt="assets/images/ml/pandas/Untitled 5.png" loading="lazy"></p>
 <p>tensorflow 에서 보면 train은 cost가 필요하고 cost는 hypothesis가 필요하고 hypothesis는 w와 b 가 필요합니다. 이렇게 tensor로 연결되어 train만 실행하면 점점 w와 b가 수렴해 나갑니다.</p>
-
-<h2 id="tensorflow-20-에서-gradient-descent">Tensorflow 2.0 에서 Gradient Descent</h2>
-
+<h2>Tensorflow 2.0 에서 Gradient Descent</h2>
 <p>경사 하강법</p>
-
 <p><a href="https://medium.com/analytics-vidhya/3-different-ways-to-perform-gradient-descent-in-tensorflow-2-0-and-ms-excel-ffc3791a160a">https://medium.com/analytics-vidhya/3-different-ways-to-perform-gradient-descent-in-tensorflow-2-0-and-ms-excel-ffc3791a160a</a></p>
-
 <p>위 포스트에는 경사하강법을 구현하는 3가지 방법이 나와있고 그 중 첫번째 방법이 강의에서 보여준 minimizer 방법이기 때문에 이 방법으로 구현한 코드를 설명합니다.</p>
-
-<div class="language-plaintext highlighter-rouge"><div class="highlight"><pre class="highlight"><code>x_train = [1,2,3]
+<pre><code>x_train = [1,2,3]
 y_train = [1,2,3]
 
 def hypothesis(w,b):
@@ -317,73 +93,53 @@ for i in range(50): # steps
 ...
 25.631608963012695, [-2.408525], [-0.05781218]
 27.3116455078125, [-2.468525], [-0.08781218]
-</code></pre></div></div>
-
-<h2 id="placeholder">Placeholder</h2>
-
+</code></pre>
+<h2>Placeholder</h2>
 <p>기존에 tensorflow에서 사용하던 placeholer가 없어졌다. 이제는 그냥 tf.funcion 함수에 변수로 사용한다.</p>
-
 <p>tensoflow 1.x</p>
-
-<div class="language-plaintext highlighter-rouge"><div class="highlight"><pre class="highlight"><code>a = tf.placeholder(tf.float32)
+<pre><code>a = tf.placeholder(tf.float32)
 b = tf.placeholder(tf.float32)
 
 adder_node = a + b
 
 print(sess.run(adder_node, feed_dict = (a = 3, b = 4.5)))
 print(sess.run(adder_node, feed_dict = (a = [1, 3], b = [2, 4])))
-=&gt; 7.5
-=&gt; [3, 7]
-</code></pre></div></div>
-
+=> 7.5
+=> [3, 7]
+</code></pre>
 <p>tensorflow 2</p>
-
-<div class="language-plaintext highlighter-rouge"><div class="highlight"><pre class="highlight"><code>@tf.function
+<pre><code>@tf.function
 def add_node(a,b):
     return a + b
 
 tf.print(add_node(3,4.5))
-==&gt; 7.5
+==> 7.5
 tf.print(add_node(a = [1, 3], b = [2, 4]))
-=&gt; [1, 3, 2, 4]
-</code></pre></div></div>
-
-<h3 id="이슈">이슈</h3>
-
+=> [1, 3, 2, 4]
+</code></pre>
+<h3>이슈</h3>
 <p>3 + 4.5 는 정상적으로 7.5가 출력되는데, [1, 3] +  [2, 4]는 [3, 7 ]이 아니라 배열 두개를 합친 [1, 3, 2, 4]이 출력되었다.</p>
-
 <p>우리가 의도한 내용은 아닌데 어떻게 처리해야 할까?</p>
-
 <p>tensor를 만들어서 념겨 줘야 했다.</p>
-
 <p>다른 방법이 있는지는 모르겠다.</p>
-
-<div class="language-plaintext highlighter-rouge"><div class="highlight"><pre class="highlight"><code>a = tf.constant([1,3])
+<pre><code>a = tf.constant([1,3])
 b = tf.constant([2,4])
 
 tf.print(add_node(a,b))
 
-===&gt; [3 7]
-</code></pre></div></div>
-
-<h2 id="linear-regression-1">Linear Regression</h2>
-
+===> [3 7]
+</code></pre>
+<h2>Linear Regression</h2>
 <p>텐서 플로우 2.0은 그냥 파이썬 문법과 비슷한 점이 많다. 이번에는 흔히 쓰는 Linear Regression을 Tensorflow 2.0으로 구현하는 예제 코드를 뜯어본다.</p>
-
 <p>먼저, 데이터 형태는 다음과 같다.</p>
-
-<div class="language-plaintext highlighter-rouge"><div class="highlight"><pre class="highlight"><code>x = [1, 2, 3, 4, 5]
+<pre><code>x = [1, 2, 3, 4, 5]
 y = [2.1 ,3.1 ,4.1, 5.1, 6.1]
 plt.scatter(x,y,label = 'input data set')
-</code></pre></div></div>
-
-<p><img src="assets/images/ml/pandas/Untitled 6.png" alt="assets/images/ml/pandas/Untitled 6.png" /></p>
-
+</code></pre>
+<p><img src="/assets/images/ml/pandas/Untitled%206.png" alt="assets/images/ml/pandas/Untitled 6.png" loading="lazy"></p>
 <p>일단 기존에 코딩하던 방식과 다르게 Lieanr 학습 모델을 만든다.</p>
-
 <p>우리가 원하는 공식은 y = xw + b 라는 일차 방정식의 w,b를 찾도록 하려 한다.</p>
-
-<div class="language-plaintext highlighter-rouge"><div class="highlight"><pre class="highlight"><code># Linear Model
+<pre><code># Linear Model
 class LinearModel:
     def __call__(self, x):
         return self.Weight * x + self.Bias
@@ -391,33 +147,25 @@ class LinearModel:
     def __init__(self):
         self.Weight = tf.Variable(tf.random.normal([1]), name = 'Weight')
         self.Bias = tf.Variable(tf.random.normal([1]), name = 'Bias')
-</code></pre></div></div>
-
+</code></pre>
 <p>그리고 우리가 만든 모델을 평가할 수 있는 손실 함수를 만들어야 한다.</p>
-
-<div class="language-plaintext highlighter-rouge"><div class="highlight"><pre class="highlight"><code># loss function
+<pre><code># loss function
 def loss(y, pred):
     return tf.reduce_mean(tf.square(y - pred))
-</code></pre></div></div>
-
+</code></pre>
 <p>손실 함수는 우리가 일반적으로 사용하던 차이에 제곱을 하고 평균을 내는 방식을 사용한다.</p>
-
 <p>이제 학습 함수를 만든다.</p>
-
-<div class="language-plaintext highlighter-rouge"><div class="highlight"><pre class="highlight"><code>def train(linear_model, x, y, lr = 0.01):
+<pre><code>def train(linear_model, x, y, lr = 0.01):
     with tf.GradientTape() as tape:
         current_loss = loss(y, linear_model(x))
 
     lr_weight, lr_bias = tape.gradient(current_loss, [linear_model.Weight, linear_model.Bias])
     linear_model.Weight.assign_sub(lr * lr_weight)
     linear_model.Bias.assign_sub(lr * lr_bias)
-</code></pre></div></div>
-
+</code></pre>
 <p>GradientTape를 사용해서 지금 손실을 계산한다.</p>
-
 <p>그 손실과 지금 w, b 값을 가지고 경사 하강법의 가중치를 계산해 모델을 학습률과 가중치를 곱해 개선해 나간다.</p>
-
-<div class="language-plaintext highlighter-rouge"><div class="highlight"><pre class="highlight"><code>linear_model = LinearModel()
+<pre><code>linear_model = LinearModel()
 epochs = 1000
 
 epochs_list, losses = [], []
@@ -432,13 +180,10 @@ for epoch_count in range(epochs):
 
 plt.scatter(epochs_list, losses)
 plt.show()
-</code></pre></div></div>
-
-<p><img src="assets/images/ml/pandas/Untitled 7.png" alt="assets/images/ml/pandas/Untitled 7.png" /></p>
-
+</code></pre>
+<p><img src="/assets/images/ml/pandas/Untitled%207.png" alt="assets/images/ml/pandas/Untitled 7.png" loading="lazy"></p>
 <p>결과를 보면</p>
-
-<div class="language-plaintext highlighter-rouge"><div class="highlight"><pre class="highlight"><code>Epoch count 0: Loss value: 46.01390838623047
+<pre><code>Epoch count 0: Loss value: 46.01390838623047
 Epoch count 100: Loss value: 4.259484767913818
 Epoch count 200: Loss value: 0.3961729109287262
 Epoch count 300: Loss value: 0.03865921497344971
@@ -448,636 +193,16 @@ Epoch count 600: Loss value: 0.00203123246319592
 Epoch count 700: Loss value: 0.0019384626066312194
 Epoch count 800: Loss value: 0.0018716678023338318
 Epoch count 900: Loss value: 0.0018093619728460908
-</code></pre></div></div>
-
+</code></pre>
 <p>학습 시킨 모델의 RMSE(평균 제곱근 오차) 를 찍어보면</p>
-
-<div class="language-plaintext highlighter-rouge"><div class="highlight"><pre class="highlight"><code>RMSE = loss(y, linear_model(x))
+<pre><code>RMSE = loss(y, linear_model(x))
 RMSE.numpy()
-==&gt;0.001749184
-</code></pre></div></div>
-
+==>0.001749184
+</code></pre>
 <p>이제 학습 시킨 모델에 예상 값을 적용해 예측해보자</p>
-
 <p>6을 넣으면 7.1 나와야 한다.</p>
-
-<div class="language-plaintext highlighter-rouge"><div class="highlight"><pre class="highlight"><code>value = linear_model(6)
+<pre><code>value = linear_model(6)
 value.numpy()
 
-===&gt; array([7.035034], dtype=float32)
-</code></pre></div></div>
-
-                </div>
-            </section>
-
-            <!-- Email subscribe form at the bottom of the page -->
-            
-
-            <footer class="post-full-footer">
-                <!-- Everything inside the #author tags pulls data from the author -->
-                <!-- #author-->
-                
-                    
-                
-                    
-                
-                    
-                
-                    
-                
-                    
-                
-                    
-                
-                    
-                
-                <!-- /author  -->
-            </footer>
-
-            <!-- If you use Disqus comments, just uncomment this block.
-            The only thing you need to change is "test-apkdzgmqhj" - which
-            should be replaced with your own Disqus site-id. -->
-            
-                <section class="post-full-comments">
-                    <div id="disqus_thread"></div>
-                    <script>
-                        var disqus_config = function () {
-                            this.page.url = 'https://leejigun.github.io/';
-                            this.page.identifier = 'iOS 삽질 블로그';
-                        };
-                        (function() {
-                            var d = document, s = d.createElement('script');
-                            s.src = 'https://jglee.disqus.com/embed.js';
-                            s.setAttribute('data-timestamp', +new Date());
-                            (d.head || d.body).appendChild(s);
-                        })();
-                    </script>
-                </section>
-            
-
-        </article>
-
-    </div>
-</main>
-
-<!-- Links to Previous/Next posts -->
-<aside class="read-next outer">
-    <div class="inner">
-        <div class="read-next-feed">
-            
-                
-                
-                
-                
-                    <article class="read-next-card"
-                        
-                            style="background-image: url(/assets/images/blog-cover.jpg)"
-                        
-                    >
-                        <header class="read-next-card-header">
-                            <small class="read-next-card-header-sitetitle">&mdash; iOS 삽질 블로그 &mdash;</small>
-                            
-                                <h3 class="read-next-card-header-title"><a href="/tag/ml/">Ml</a></h3>
-                            
-                        </header>
-                        <div class="read-next-divider"><svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 24 24"><path d="M13 14.5s2 3 5 3 5.5-2.463 5.5-5.5S21 6.5 18 6.5c-5 0-7 11-12 11C2.962 17.5.5 15.037.5 12S3 6.5 6 6.5s4.5 3.5 4.5 3.5"/></svg>
-</div>
-                        <div class="read-next-card-content">
-                            <ul>
-                                
-                                
-                                  
-                                
-                                  
-                                
-                                  
-                                
-                                  
-                                
-                                  
-                                
-                                  
-                                
-                                  
-                                
-                                  
-                                
-                                  
-                                
-                                  
-                                
-                                  
-                                
-                                  
-                                
-                                  
-                                
-                                  
-                                
-                                  
-                                
-                                  
-                                
-                                  
-                                
-                                  
-                                
-                                  
-                                
-                                  
-                                
-                                  
-                                
-                                  
-                                
-                                  
-                                
-                                  
-                                
-                                  
-                                
-                                  
-                                
-                                  
-                                
-                                  
-                                
-                                  
-                                
-                                  
-                                    
-                                        
-                                        
-                                            <li><a href="/titanic_3">[Kaggle] titanic 모델, 예측, 해결</a></li>
-                                        
-                                    
-                                  
-                                
-                                  
-                                    
-                                        
-                                        
-                                            <li><a href="/titanic_2">[Kaggle] titanic 데이터 가공</a></li>
-                                        
-                                    
-                                  
-                                
-                                  
-                                    
-                                        
-                                        
-                                            <li><a href="/titanic_1">[Kaggle] titanic 데이터 분석</a></li>
-                                        
-                                    
-                                  
-                                
-                                  
-                                    
-                                        
-                                        
-                                    
-                                  
-                                
-                                  
-                                    
-                                        
-                                        
-                                    
-                                  
-                                
-                                  
-                                    
-                                        
-                                        
-                                    
-                                  
-                                
-                                  
-                                    
-                                        
-                                        
-                                    
-                                  
-                                
-                                  
-                                    
-                                        
-                                        
-                                    
-                                  
-                                
-                                  
-                                    
-                                        
-                                        
-                                    
-                                  
-                                
-                                  
-                                    
-                                        
-                                        
-                                    
-                                  
-                                
-                                  
-                                    
-                                        
-                                        
-                                    
-                                  
-                                
-                                  
-                                    
-                                        
-                                        
-                                    
-                                  
-                                
-                                  
-                                    
-                                        
-                                        
-                                    
-                                  
-                                
-                                  
-                                    
-                                        
-                                        
-                                    
-                                  
-                                
-                                  
-                                    
-                                  
-                                
-                                  
-                                    
-                                        
-                                        
-                                    
-                                  
-                                
-                                  
-                                    
-                                        
-                                        
-                                    
-                                  
-                                
-                                  
-                                    
-                                        
-                                        
-                                    
-                                  
-                                
-                                  
-                                    
-                                        
-                                        
-                                    
-                                  
-                                
-                                  
-                                
-                                  
-                                
-                                  
-                                
-                                  
-                                
-                                  
-                                
-                                  
-                                
-                                  
-                                
-                                  
-                                
-                                  
-                                
-                                  
-                                
-                                  
-                                
-                                  
-                                
-                                  
-                                
-                                  
-                                
-                                  
-                                
-                                  
-                                
-                                  
-                                
-                                  
-                                
-                                  
-                                
-                                  
-                                
-                                  
-                                
-                                  
-                                
-                                  
-                                
-                                  
-                                
-                            </ul>
-                        </div>
-                        <footer class="read-next-card-footer">
-                            <a href="/tag/ml/">
-                                
-                                    See all 18 posts  →
-                                
-                            </a>
-                        </footer>
-                    </article>
-                
-            
-
-            <!-- If there's a next post, display it using the same markup included from - partials/post-card.hbs -->
-            
-                
-    <article class="post-card post-template">
-        
-            <a class="post-card-image-link" href="/Linear_Regression_cost">
-                <div class="post-card-image" style="background-image: url(/assets/images/ml/Linear_Regression_cost/cost_background.jpg)"></div>
-            </a>
-        
-        <div class="post-card-content">
-            <a class="post-card-content-link" href="/Linear_Regression_cost">
-                <header class="post-card-header">
-                    
-                        
-                            
-                                <span class="post-card-tags">Ml</span>
-                            
-                        
-                    
-
-                    <h2 class="post-card-title">Linear Regression cost 함수 최소화</h2>
-                </header>
-                <section class="post-card-excerpt">
-                    <p># Linear Regression cost 함수 최소화 머신러닝의 Linear Regression cost를 줄이는 방법 * [강좌](https://www.inflearn.com/course/%EA%B8%B0%EB%B3%B8%EC%A0%81%EC%9D%B8-%EB%A8%B8%EC%8B%A0%EB%9F%AC%EB%8B%9D-%EB%94%A5%EB%9F%AC%EB%8B%9D-%EA%B0%95%EC%A2%8C/lecture/3380) ## Hypothesis 와 Cost H(x) = w * x + b 이게 우리가 앞서 했던 가설이었다. 그리고 Cost를 구해</p>
-                </section>
-            </a>
-            <footer class="post-card-meta">
-                
-                    
-                
-                    
-                
-                    
-                
-                    
-                
-                    
-                
-                    
-                
-                    
-                
-            </footer>
-        </div>
-    </article>
-
-            
-
-            <!-- If there's a previous post, display it using the same markup included from - partials/post-card.hbs -->
-            
-                
-    <article class="post-card post-template">
-        
-            <a class="post-card-image-link" href="/ML00">
-                <div class="post-card-image" style="background-image: url(/assets/images/ml/ML00/ml_theory_background.jpg)"></div>
-            </a>
-        
-        <div class="post-card-content">
-            <a class="post-card-content-link" href="/ML00">
-                <header class="post-card-header">
-                    
-                        
-                            
-                                <span class="post-card-tags">Ml</span>
-                            
-                        
-                    
-
-                    <h2 class="post-card-title">머신러닝의 개념과 용어</h2>
-                </header>
-                <section class="post-card-excerpt">
-                    <p>머신러닝의 개념과 용어 파이썬 머신러닝 강좌 첫번째 머신러닝 강좌 What is ML? 전통적인 프로그래밍은 explicit programming(명시적 프로그래밍)으로 목표를 달성하기 위한 룰을 코딩해서 프로그래밍한다. 머신러닝에서는 데이터를 보고 프로그램 자체가 학습해서 목표를 달성하는 프로그램이다. 학습</p>
-                </section>
-            </a>
-            <footer class="post-card-meta">
-                
-                    
-                
-                    
-                
-                    
-                
-                    
-                
-                    
-                
-                    
-                
-                    
-                
-            </footer>
-        </div>
-    </article>
-
-            
-
-        </div>
-    </div>
-</aside>
-
-<!-- Floating header which appears on-scroll, included from includes/floating-header.hbs -->
-<div class="floating-header">
-    <div class="floating-header-logo">
-        <a href="https://leejigun.github.io/">
-            
-                <img src="/assets/images/blog-icon.png" alt="iOS 삽질 블로그 icon" />
-            
-            <span>iOS 삽질 블로그</span>
-        </a>
-    </div>
-    <span class="floating-header-divider">&mdash;</span>
-    <div class="floating-header-title">Linear Regression</div>
-    <div class="floating-header-share">
-        <div class="floating-header-share-label">Share this <svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 24 24">
-    <path d="M7.5 15.5V4a1.5 1.5 0 1 1 3 0v4.5h2a1 1 0 0 1 1 1h2a1 1 0 0 1 1 1H18a1.5 1.5 0 0 1 1.5 1.5v3.099c0 .929-.13 1.854-.385 2.748L17.5 23.5h-9c-1.5-2-5.417-8.673-5.417-8.673a1.2 1.2 0 0 1 1.76-1.605L7.5 15.5zm6-6v2m-3-3.5v3.5m6-1v2"/>
-</svg>
-</div>
-        <a class="floating-header-share-tw" href="https://twitter.com/share?text=Linear+Regression&amp;url=https://leejigun.github.io/Linear_Regression"
-            onclick="window.open(this.href, 'share-twitter', 'width=550,height=235');return false;">
-            <svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 32 32"><path d="M30.063 7.313c-.813 1.125-1.75 2.125-2.875 2.938v.75c0 1.563-.188 3.125-.688 4.625a15.088 15.088 0 0 1-2.063 4.438c-.875 1.438-2 2.688-3.25 3.813a15.015 15.015 0 0 1-4.625 2.563c-1.813.688-3.75 1-5.75 1-3.25 0-6.188-.875-8.875-2.625.438.063.875.125 1.375.125 2.688 0 5.063-.875 7.188-2.5-1.25 0-2.375-.375-3.375-1.125s-1.688-1.688-2.063-2.875c.438.063.813.125 1.125.125.5 0 1-.063 1.5-.25-1.313-.25-2.438-.938-3.313-1.938a5.673 5.673 0 0 1-1.313-3.688v-.063c.813.438 1.688.688 2.625.688a5.228 5.228 0 0 1-1.875-2c-.5-.875-.688-1.813-.688-2.75 0-1.063.25-2.063.75-2.938 1.438 1.75 3.188 3.188 5.25 4.25s4.313 1.688 6.688 1.813a5.579 5.579 0 0 1 1.5-5.438c1.125-1.125 2.5-1.688 4.125-1.688s3.063.625 4.188 1.813a11.48 11.48 0 0 0 3.688-1.375c-.438 1.375-1.313 2.438-2.563 3.188 1.125-.125 2.188-.438 3.313-.875z"/></svg>
-
-        </a>
-        <a class="floating-header-share-fb" href="https://www.facebook.com/sharer/sharer.php?u=https://leejigun.github.io/Linear_Regression"
-            onclick="window.open(this.href, 'share-facebook','width=580,height=296');return false;">
-            <svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 32 32"><path d="M19 6h5V0h-5c-3.86 0-7 3.14-7 7v3H8v6h4v16h6V16h5l1-6h-6V7c0-.542.458-1 1-1z"/></svg>
-
-        </a>
-    </div>
-    <progress class="progress" value="0">
-        <div class="progress-container">
-            <span class="progress-bar"></span>
-        </div>
-    </progress>
-</div>
-
-
-<!-- /post -->
-
-<!-- The #contentFor helper here will send everything inside it up to the matching #block helper found in default.hbs -->
-
-
-        <!-- Previous/next page links - displayed on every page -->
-        
-
-        <!-- The footer at the very bottom of the screen -->
-        <footer class="site-footer outer">
-            <div class="site-footer-content inner">
-                <section class="copyright"><a href="https://leejigun.github.io/">iOS 삽질 블로그</a> &copy; 2026</section>
-                <section class="poweredby">Github page blog of <a href="https://github.com/Leejigun">Leejigun</a> &
-                    <a href="https://pages.github.com/" target="_blank" rel="noopener">GitHub Pages</a> using
-                    <a href="https://github.com/jekyller/jasper2" target="_blank" rel="noopener">Jasper2</a></section>
-                <nav class="site-footer-nav">
-                    <a href="/">Latest Posts</a>
-                    
-                    
-                    <!-- <a href="https://ghost.org" target="_blank" rel="noopener">Ghost</a> -->
-                </nav>
-            </div>
-        </footer>
-
-    </div>
-
-    <!-- The big email subscribe modal content -->
-    
-
-    <!-- highlight.js -->
-    <script src="https://cdnjs.cloudflare.com/ajax/libs/prism/1.10.0/components/prism-abap.min.js"></script>
-    <script>$(document).ready(function() {
-      $('pre code').each(function(i, block) {
-        hljs.highlightBlock(block);
-      });
-    });</script>
-
-    <!-- jQuery + Fitvids, which makes all video embeds responsive -->
-    <script
-        src="https://code.jquery.com/jquery-3.2.1.min.js"
-        integrity="sha256-hwg4gsxgFZhOsEEamdOYGBf13FyQuiTwlAQgxVSNgt4="
-        crossorigin="anonymous">
-    </script>
-    <script type="text/javascript" src="/assets/js/jquery.fitvids.js"></script>
-    
-
-
-    <!-- Paginator increased to "infinit" in _config.yml -->
-    <!-- if paginator.posts  -->
-    <!-- <script>
-        var maxPages = parseInt('');
-    </script>
-    <script src="/assets/js/infinitescroll.js"></script> -->
-    <!-- /endif -->
-
-    
-
-
-    <!-- Add Google Analytics  -->
-    
-<!-- Google Analytics 4 -->
-<script async src="https://www.googletagmanager.com/gtag/js?id=G-49WJ9K8VE2"></script>
-<script>
-  window.dataLayer = window.dataLayer || [];
-  function gtag(){dataLayer.push(arguments);}
-  gtag('js', new Date());
-  gtag('config', 'G-49WJ9K8VE2');
-</script>
-
-
-
-    <!-- The #block helper will pull in data from the #contentFor other template files. In this case, there's some JavaScript which we only want to use in post.hbs, but it needs to be included down here, after jQuery has already loaded. -->
-    
-        <script>
-
-// NOTE: Scroll performance is poor in Safari
-// - this appears to be due to the events firing much more slowly in Safari.
-//   Dropping the scroll event and using only a raf loop results in smoother
-//   scrolling but continuous processing even when not scrolling
-$(document).ready(function () {
-    // Start fitVids
-    var $postContent = $(".post-full-content");
-    $postContent.fitVids();
-    // End fitVids
-
-    var progressBar = document.querySelector('progress');
-    var header = document.querySelector('.floating-header');
-    var title = document.querySelector('.post-full-title');
-
-    var lastScrollY = window.scrollY;
-    var lastWindowHeight = window.innerHeight;
-    var lastDocumentHeight = $(document).height();
-    var ticking = false;
-
-    function onScroll() {
-        lastScrollY = window.scrollY;
-        requestTick();
-    }
-
-    function onResize() {
-        lastWindowHeight = window.innerHeight;
-        lastDocumentHeight = $(document).height();
-        requestTick();
-    }
-
-    function requestTick() {
-        if (!ticking) {
-            requestAnimationFrame(update);
-        }
-        ticking = true;
-    }
-
-    function update() {
-        var trigger = title.getBoundingClientRect().top + window.scrollY;
-        var triggerOffset = title.offsetHeight + 35;
-        var progressMax = lastDocumentHeight - lastWindowHeight;
-
-        // show/hide floating header
-        if (lastScrollY >= trigger + triggerOffset) {
-            header.classList.add('floating-active');
-        } else {
-            header.classList.remove('floating-active');
-        }
-
-        progressBar.setAttribute('max', progressMax);
-        progressBar.setAttribute('value', lastScrollY);
-
-        ticking = false;
-    }
-
-    window.addEventListener('scroll', onScroll, {passive: true});
-    window.addEventListener('resize', onResize, false);
-
-    update();
-});
-</script>
-
-    
-
-    <!-- Ghost outputs important scripts and data with this tag - it should always be the very last thing before the closing body tag -->
-    <!-- ghost_foot -->
-
-</body>
-</html>
+===> array([7.035034], dtype=float32)
+</code></pre></div><div class="comments"><button class="btn" type="button">댓글 보기</button><div id="disqus_thread"></div></div></article><!--$--><!--/$--></main><footer class="site"><div class="wrap"><span>© <!-- -->2026<!-- --> <!-- -->Small Batch</span><span><a href="https://github.com/Leejigun">GitHub</a> · <a href="/feed.xml">RSS</a></span></div></footer><script id="_R_">(globalThis["TURBOPACK"] || (globalThis["TURBOPACK"] = [])).push({"otherChunks":["static/chunks/0uyl-6artxdov.js","static/chunks/084l3_rcometg.js","static/chunks/2-7ufl9t57dbl.js"],"runtimeModuleIds":[94553]});</script><script src="/_next/static/chunks/0uyl-6artxdov.js" async=""></script><script>(self.__next_f=self.__next_f||[]).push([0])</script><script>self.__next_f.push([1,"1:\"$Sreact.fragment\"\n2:\"/_next/static/chunks/05d2-jqyla4o5.js\"\n3:I[22530,[\"$2\"],\"default\"]\n4:I[39756,[\"$2\"],\"default\"]\n5:I[37457,[\"$2\"],\"default\"]\n6:I[54054,[\"$2\"],\"default\"]\nb:I[97367,[\"$2\"],\"OutletBoundary\"]\nc:\"$Sreact.suspense\"\ne:\"ViewportBoundary\"\nf:I[97367,[\"$2\"],\"$e\"]\n11:\"MetadataBoundary\"\n12:I[97367,[\"$2\"],\"$11\"]\n14:I[68027,[\"$2\"],\"default\",1]\n:HL[\"/_next/static/chunks/06tobdyxf09gr.css\",\"style\"]\n8:X\n9:[[\"children\",{\"s\":\"__PAGE__\",\"h\":512,\"d\":{\"r\":[\"$\",\"$1\",\"c\",{\"children\":[\"$La\",[[\"$\",\"script\",\"script-0\",{\"src\":\"/_next/static/chunks/2v1tjbwihveo6.js\",\"async\":true,\"nonce\":\"$undefined\"}]],[\"$\",\"$Lb\",null,{\"children\":[\"$\",\"$c\",null,{\"name\":\"Next.MetadataOutlet\",\"children\":\"$@d\"}]}]]}],\"p\":false,\"v\":null}}]]\n7:[[\"children\",{\"s\":{\"n\":\"slug\",\"t\":\"d\",\"k\":\"Linear_Regression\",\"s\":[\"about\",\"projects\",\"tag\",\"writing\"]},\"h\":131584,\"d\":{\"r\":[\"$\",\"$1\",\"c\",{\"children\":[null,[\"$\",\"$L4\",null,{\"parallelRouterKey\":\"children\",\"error\":\"$undefined\",\"errorStyles\":\"$undefined\",\"errorScripts\":\"$undefined\",\"template\":[\"$\",\"$L5\",null,{}],\"templateStyles\":\"$undefined\",\"templateScripts\":\"$undefined\",\"notFound\":\"$undefined\",\"forbidden\":\"$undefined\",\"unauthorized\":\"$undefined\"}]]}],\"p\":false,\"v\":\"$8\"},\"c\":\"$Q9\"}]]\n"])</script><script>self.__next_f.push([1,"0:{\"P\":null,\"c\":[\"\",\"Linear_Regression\"],\"q\":\"\",\"i\":false,\"t\":{\"t\":{\"s\":\"\",\"h\":262672,\"d\":{\"r\":[\"$\",\"$1\",\"c\",{\"children\":[[[\"$\",\"link\",\"0\",{\"rel\":\"stylesheet\",\"href\":\"/_next/static/chunks/06tobdyxf09gr.css\",\"precedence\":\"next\",\"crossOrigin\":\"$undefined\",\"nonce\":\"$undefined\"}],[\"$\",\"script\",\"script-0\",{\"src\":\"/_next/static/chunks/05d2-jqyla4o5.js\",\"async\":true,\"nonce\":\"$undefined\"}]],[\"$\",\"html\",null,{\"lang\":\"ko\",\"suppressHydrationWarning\":true,\"children\":[[\"$\",\"head\",null,{\"children\":[[\"$\",\"script\",null,{\"dangerouslySetInnerHTML\":{\"__html\":\"try{var t=localStorage.getItem(\\\"theme\\\");if(t)document.documentElement.dataset.theme=t}catch(e){}document.documentElement.classList.add(\\\"js\\\")\"}}],[[\"$\",\"script\",null,{\"async\":true,\"src\":\"https://www.googletagmanager.com/gtag/js?id=G-49WJ9K8VE2\"}],[\"$\",\"script\",null,{\"dangerouslySetInnerHTML\":{\"__html\":\"window.dataLayer=window.dataLayer||[];function gtag(){dataLayer.push(arguments)}gtag('js',new Date());gtag('config','G-49WJ9K8VE2')\"}}]]]}],[\"$\",\"body\",null,{\"children\":[[\"$\",\"header\",null,{\"className\":\"nav\",\"children\":[\"$\",\"div\",null,{\"className\":\"wrap\",\"children\":[[\"$\",\"a\",null,{\"className\":\"brand\",\"href\":\"/\",\"children\":\"Small Batch\"}],[\"$\",\"nav\",null,{\"className\":\"links\",\"aria-label\":\"주 메뉴\",\"children\":[[\"$\",\"a\",\"/projects/\",{\"href\":\"/projects/\",\"children\":\"프로젝트\"}],[\"$\",\"a\",\"/writing/\",{\"href\":\"/writing/\",\"children\":\"글\"}],[\"$\",\"a\",\"/about/\",{\"href\":\"/about/\",\"children\":\"소개\"}]]}],[\"$\",\"$L3\",null,{}]]}]}],[\"$\",\"main\",null,{\"children\":[\"$\",\"$L4\",null,{\"parallelRouterKey\":\"children\",\"error\":\"$undefined\",\"errorStyles\":\"$undefined\",\"errorScripts\":\"$undefined\",\"template\":[\"$\",\"$L5\",null,{}],\"templateStyles\":\"$undefined\",\"templateScripts\":\"$undefined\",\"notFound\":[[\"$\",\"div\",null,{\"className\":\"read\",\"children\":[[\"$\",\"div\",null,{\"className\":\"post-head\",\"children\":[\"$\",\"h1\",null,{\"children\":\"페이지를 찾을 수 없어요.\"}]}],[\"$\",\"div\",null,{\"className\":\"prose\",\"children\":[\"$\",\"p\",null,{\"children\":[[\"$\",\"a\",null,{\"href\":\"/\",\"children\":\"처음으로\"}],\" · \",[\"$\",\"a\",null,{\"href\":\"/writing/\",\"children\":\"글 목록\"}]]}]}]]}],[]],\"forbidden\":\"$undefined\",\"unauthorized\":\"$undefined\"}]}],[\"$\",\"footer\",null,{\"className\":\"site\",\"children\":[\"$\",\"div\",null,{\"className\":\"wrap\",\"children\":[[\"$\",\"span\",null,{\"children\":[\"© \",2026,\" \",\"Small Batch\"]}],[\"$\",\"span\",null,{\"children\":[[\"$\",\"a\",null,{\"href\":\"https://github.com/Leejigun\",\"children\":\"GitHub\"}],\" · \",[\"$\",\"a\",null,{\"href\":\"/feed.xml\",\"children\":\"RSS\"}]]}]]}]}],[\"$\",\"$L6\",null,{}]]}]]}]]}],\"p\":false,\"v\":null},\"c\":\"$Q7\"},\"h\":{\"r\":[\"$\",\"$1\",\"h\",{\"children\":[null,[\"$\",\"$Lf\",null,{\"children\":\"$L10\"}],[\"$\",\"$L12\",null,{\"children\":[[\"$\",\"div\",null,{\"hidden\":true,\"children\":[\"$\",\"$c\",null,{\"name\":\"Next.Metadata\",\"children\":\"$L13\"}]}],null]}],null]}],\"p\":false,\"v\":null}},\"m\":\"$undefined\",\"G\":[\"$14\",[[\"$\",\"link\",\"0\",{\"rel\":\"stylesheet\",\"href\":\"/_next/static/chunks/06tobdyxf09gr.css\",\"precedence\":\"next\",\"crossOrigin\":\"$undefined\",\"nonce\":\"$undefined\"}]]],\"S\":true,\"r\":\"$undefined\",\"s\":\"$undefined\",\"a\":\"$undefined\",\"p\":\"$undefined\",\"d\":\"$undefined\",\"b\":\"Xa7-wdpmRwQAFQgAFiXx4\"}\n"])</script><script>self.__next_f.push([1,"8:C\n10:[[\"$\",\"meta\",\"0\",{\"charSet\":\"utf-8\"}],[\"$\",\"meta\",\"1\",{\"name\":\"viewport\",\"content\":\"width=device-width, initial-scale=1\"}],[\"$\",\"meta\",\"2\",{\"name\":\"theme-color\",\"content\":\"#f4f2eb\",\"media\":\"(prefers-color-scheme: light)\"}],[\"$\",\"meta\",\"3\",{\"name\":\"theme-color\",\"content\":\"#141413\",\"media\":\"(prefers-color-scheme: dark)\"}]]\n"])</script><script>self.__next_f.push([1,"15:T28c3,"])</script><script>self.__next_f.push([1,"\u003ch1\u003eLinear Regression\u003c/h1\u003e\n\u003cul\u003e\n\u003cli\u003e\u003ca href=\"https://www.inflearn.com/course/%EA%B8%B0%EB%B3%B8%EC%A0%81%EC%9D%B8-%EB%A8%B8%EC%8B%A0%EB%9F%AC%EB%8B%9D-%EB%94%A5%EB%9F%AC%EB%8B%9D-%EA%B0%95%EC%A2%8C/lecture/3377\"\u003e강좌\u003c/a\u003e\u003c/li\u003e\n\u003c/ul\u003e\n\u003ch2\u003e선형 회귀\u003c/h2\u003e\n\u003cp\u003e우리가 몇시간을 공부하면 어느 정도의 성적을 얻게 될것인가 예측한다고 가정하자.\u003c/p\u003e\n\u003cp\u003e0 ~ 100 점을 예상하는데, 이렇게 범위를 예측하는 경우를 Regression이라 한다.\u003c/p\u003e\n\u003cp\u003e\u003cimg src=\"/assets/images/ml/Linear_Regression/Untitled.png\" alt=\"Linear%20Regression/Untitled.png\" loading=\"lazy\"\u003e\u003c/p\u003e\n\u003cp\u003e위와 같은 모델을 학습시킬 데이터를 학습 데이터 ( Training Data ) 라고 한다.\u003c/p\u003e\n\u003cp\u003e세상에 있는 많은 데이터나 현상들이 이렇게 Linear 한 형태( 선형 )의 모습을 취하고 있다.  가장 적절한 선을 찾아 나가는 과정이 Linear Regression 학습 방법 입니다.\u003c/p\u003e\n\u003cp\u003e\u003cimg src=\"/assets/images/ml/pandas/Untitled%201.png\" alt=\"assets/images/ml/pandas/Untitled 1.png\" loading=\"lazy\"\u003e\u003c/p\u003e\n\u003cp\u003e그럼 가장 적절한 선은 어떻게 찾아야할까?\u003c/p\u003e\n\u003cp\u003e선과 실제 데이터의 차이를 손실이라 하는데 이 손실을 찾는 방법을 Cost function이라한다.\u003c/p\u003e\n\u003cp\u003e실제 데이터와 예측값 사이의 차이를 제곱한다. 제곱을 함으로써 음수값도 양수 값으로 만들 수 있다. if문으로 음수일 때 -1을 곱하는 방식을 취하지 않는 이유는 모든 값에 if문을 돌리면 엄청나게 리소스가 낭비된다.\u003c/p\u003e\n\u003cp\u003e\u003cimg src=\"/assets/images/ml/pandas/Untitled%202.png\" alt=\"assets/images/ml/pandas/Untitled 2.png\" loading=\"lazy\"\u003e\u003c/p\u003e\n\u003cp\u003e모든 손실값의 제곱 데이터를 합치고 갯수로 나눠서 손실의 평균을 낸다.\u003c/p\u003e\n\u003ch2\u003e실습\u003c/h2\u003e\n\u003cp\u003e주어진 x 값에 대한 예측\u003c/p\u003e\n\u003cp\u003e예측 값과 실제 값 사이의 차\u003c/p\u003e\n\u003cp\u003e학습을 한다는 것은 이 실손을 최소화 하는 과정\u003c/p\u003e\n\u003cp\u003e\u003cimg src=\"/assets/images/ml/pandas/Untitled%203.png\" alt=\"assets/images/ml/pandas/Untitled 3.png\" loading=\"lazy\"\u003e\u003c/p\u003e\n\u003cp\u003e3가지 단계로 진행할 것\u003c/p\u003e\n\u003col\u003e\n\u003cli\u003e그래프를 만들고\u003c/li\u003e\n\u003cli\u003e그래프를 실행시키고\u003c/li\u003e\n\u003cli\u003e그 래프에 값을 업데이트한다.\u003c/li\u003e\n\u003c/ol\u003e\n\u003cp\u003e\u003cimg src=\"/assets/images/ml/pandas/Untitled%204.png\" alt=\"assets/images/ml/pandas/Untitled 4.png\" loading=\"lazy\"\u003e\u003c/p\u003e\n\u003ch3\u003e1. TF를 사용해 그래프 그리기\u003c/h3\u003e\n\u003cp\u003eH(x) = Wx + b 라는 공식을 구현하기 위해서 텐서 플로우에서는 Vriable을 정의한다.\u003c/p\u003e\n\u003ch3\u003etf.Variable\u003c/h3\u003e\n\u003cp\u003e프로그램에 의해 변화하는 공유된 지속 상태를 표현하는 방법입니다.\u003c/p\u003e\n\u003cp\u003e하나의 Variable은 하나의 텐서를 표현하는데, 텐서값은 텐서의 연산을 수행아여 변경시킬 수 있습니다. 특정한 연산은 (학습) 이 텐서값을 읽고 수정합니다.\u003c/p\u003e\n\u003cp\u003etf.Keras 같은 고수준의 라이브러리는 모델 파라미터를 저장하는데 Variable을 사용합니다.\u003c/p\u003e\n\u003cpre\u003e\u003ccode\u003ex_train = [1,2,3]\ny_train = [1,2,3]\n\nw = tf.Variable(tf.random.normal([1]),name = 'weight')\nb = tf.Variable(tf.random.normal([1]), name = 'bias')\n\u003c/code\u003e\u003c/pre\u003e\n\u003cp\u003e변수를 만드는데 첫번째 인자로 tf.random.normal([1])를 사용했습니다. 이것의 의미는 이 변수의 Shape 를 표시하는 부분으로 랜덤한 타입의 1차원 변수가 들어간다는 의미입니다.\u003c/p\u003e\n\u003cp\u003e가정 공식(hypothesis)는 다음과 같습니다.\u003c/p\u003e\n\u003cpre\u003e\u003ccode\u003ehypothesis = x_train * w + b\n\u003c/code\u003e\u003c/pre\u003e\n\u003cp\u003e그리고 손실 함수는 다음과 같습니다.\u003c/p\u003e\n\u003cpre\u003e\u003ccode\u003econst = tf.reduce_mean(tf.square(hypothesis - y_train))\n\u003c/code\u003e\u003c/pre\u003e\n\u003cp\u003e여기서 reduce_mean은 평균을 내주는 함수입니다.\u003c/p\u003e\n\u003cpre\u003e\u003ccode\u003et = [1,2,3,4]\ntf.reduce_mean(t) =\u003e 2.5\n\u003c/code\u003e\u003c/pre\u003e\n\u003cp\u003e텐서플로우에는 이런 cost를 minimize - 최소화 해주는 방법으로 GradientDescentOptimizer를 사용해서 손실을 최소화하도록 변수를 수정하게 됩니다.\u003c/p\u003e\n\u003cp\u003e\u003cimg src=\"/assets/images/ml/pandas/Untitled%205.png\" alt=\"assets/images/ml/pandas/Untitled 5.png\" loading=\"lazy\"\u003e\u003c/p\u003e\n\u003cp\u003etensorflow 에서 보면 train은 cost가 필요하고 cost는 hypothesis가 필요하고 hypothesis는 w와 b 가 필요합니다. 이렇게 tensor로 연결되어 train만 실행하면 점점 w와 b가 수렴해 나갑니다.\u003c/p\u003e\n\u003ch2\u003eTensorflow 2.0 에서 Gradient Descent\u003c/h2\u003e\n\u003cp\u003e경사 하강법\u003c/p\u003e\n\u003cp\u003e\u003ca href=\"https://medium.com/analytics-vidhya/3-different-ways-to-perform-gradient-descent-in-tensorflow-2-0-and-ms-excel-ffc3791a160a\"\u003ehttps://medium.com/analytics-vidhya/3-different-ways-to-perform-gradient-descent-in-tensorflow-2-0-and-ms-excel-ffc3791a160a\u003c/a\u003e\u003c/p\u003e\n\u003cp\u003e위 포스트에는 경사하강법을 구현하는 3가지 방법이 나와있고 그 중 첫번째 방법이 강의에서 보여준 minimizer 방법이기 때문에 이 방법으로 구현한 코드를 설명합니다.\u003c/p\u003e\n\u003cpre\u003e\u003ccode\u003ex_train = [1,2,3]\ny_train = [1,2,3]\n\ndef hypothesis(w,b):\n    # 가설\n    return x_train * w + b\n\ndef cost(w,b):\n    # 손실\n    return tf.reduce_mean(tf.square(hypothesis(w,b)) - y_train)\n\ndef reset():\n    # 초기화\n    w = tf.Variable(tf.random.normal([1]), name = 'Weight')\n    b = tf.Variable(tf.random.normal([1]), name = 'Bias')\n    return w, b\n\ndef minimize():\n    return x_train * w + b\n\nw, b = reset()\nopt = tf.keras.optimizers.SGD(learning_rate=0.01)\n\nfor i in range(50): # steps\n\tprint (f'{cost(w,b)}, {w.numpy()}, {b.numpy()}')\n\topt.minimize(minimize, var_list=[w,b])\n\n3.5544426441192627, [0.47147375], [1.382187]\n2.8440845012664795, [0.41147375], [1.352187]\n2.183525800704956, [0.35147375], [1.3221871]\n1.5727676153182983, [0.29147375], [1.2921871]\n1.0118094682693481, [0.23147374], [1.2621871]\n0.5006512999534607, [0.17147374], [1.2321872]\n0.03929305076599121, [0.11147374], [1.2021872]\n...\n25.631608963012695, [-2.408525], [-0.05781218]\n27.3116455078125, [-2.468525], [-0.08781218]\n\u003c/code\u003e\u003c/pre\u003e\n\u003ch2\u003ePlaceholder\u003c/h2\u003e\n\u003cp\u003e기존에 tensorflow에서 사용하던 placeholer가 없어졌다. 이제는 그냥 tf.funcion 함수에 변수로 사용한다.\u003c/p\u003e\n\u003cp\u003etensoflow 1.x\u003c/p\u003e\n\u003cpre\u003e\u003ccode\u003ea = tf.placeholder(tf.float32)\nb = tf.placeholder(tf.float32)\n\nadder_node = a + b\n\nprint(sess.run(adder_node, feed_dict = (a = 3, b = 4.5)))\nprint(sess.run(adder_node, feed_dict = (a = [1, 3], b = [2, 4])))\n=\u003e 7.5\n=\u003e [3, 7]\n\u003c/code\u003e\u003c/pre\u003e\n\u003cp\u003etensorflow 2\u003c/p\u003e\n\u003cpre\u003e\u003ccode\u003e@tf.function\ndef add_node(a,b):\n    return a + b\n\ntf.print(add_node(3,4.5))\n==\u003e 7.5\ntf.print(add_node(a = [1, 3], b = [2, 4]))\n=\u003e [1, 3, 2, 4]\n\u003c/code\u003e\u003c/pre\u003e\n\u003ch3\u003e이슈\u003c/h3\u003e\n\u003cp\u003e3 + 4.5 는 정상적으로 7.5가 출력되는데, [1, 3] +  [2, 4]는 [3, 7 ]이 아니라 배열 두개를 합친 [1, 3, 2, 4]이 출력되었다.\u003c/p\u003e\n\u003cp\u003e우리가 의도한 내용은 아닌데 어떻게 처리해야 할까?\u003c/p\u003e\n\u003cp\u003etensor를 만들어서 념겨 줘야 했다.\u003c/p\u003e\n\u003cp\u003e다른 방법이 있는지는 모르겠다.\u003c/p\u003e\n\u003cpre\u003e\u003ccode\u003ea = tf.constant([1,3])\nb = tf.constant([2,4])\n\ntf.print(add_node(a,b))\n\n===\u003e [3 7]\n\u003c/code\u003e\u003c/pre\u003e\n\u003ch2\u003eLinear Regression\u003c/h2\u003e\n\u003cp\u003e텐서 플로우 2.0은 그냥 파이썬 문법과 비슷한 점이 많다. 이번에는 흔히 쓰는 Linear Regression을 Tensorflow 2.0으로 구현하는 예제 코드를 뜯어본다.\u003c/p\u003e\n\u003cp\u003e먼저, 데이터 형태는 다음과 같다.\u003c/p\u003e\n\u003cpre\u003e\u003ccode\u003ex = [1, 2, 3, 4, 5]\ny = [2.1 ,3.1 ,4.1, 5.1, 6.1]\nplt.scatter(x,y,label = 'input data set')\n\u003c/code\u003e\u003c/pre\u003e\n\u003cp\u003e\u003cimg src=\"/assets/images/ml/pandas/Untitled%206.png\" alt=\"assets/images/ml/pandas/Untitled 6.png\" loading=\"lazy\"\u003e\u003c/p\u003e\n\u003cp\u003e일단 기존에 코딩하던 방식과 다르게 Lieanr 학습 모델을 만든다.\u003c/p\u003e\n\u003cp\u003e우리가 원하는 공식은 y = xw + b 라는 일차 방정식의 w,b를 찾도록 하려 한다.\u003c/p\u003e\n\u003cpre\u003e\u003ccode\u003e# Linear Model\nclass LinearModel:\n    def __call__(self, x):\n        return self.Weight * x + self.Bias\n\n    def __init__(self):\n        self.Weight = tf.Variable(tf.random.normal([1]), name = 'Weight')\n        self.Bias = tf.Variable(tf.random.normal([1]), name = 'Bias')\n\u003c/code\u003e\u003c/pre\u003e\n\u003cp\u003e그리고 우리가 만든 모델을 평가할 수 있는 손실 함수를 만들어야 한다.\u003c/p\u003e\n\u003cpre\u003e\u003ccode\u003e# loss function\ndef loss(y, pred):\n    return tf.reduce_mean(tf.square(y - pred))\n\u003c/code\u003e\u003c/pre\u003e\n\u003cp\u003e손실 함수는 우리가 일반적으로 사용하던 차이에 제곱을 하고 평균을 내는 방식을 사용한다.\u003c/p\u003e\n\u003cp\u003e이제 학습 함수를 만든다.\u003c/p\u003e\n\u003cpre\u003e\u003ccode\u003edef train(linear_model, x, y, lr = 0.01):\n    with tf.GradientTape() as tape:\n        current_loss = loss(y, linear_model(x))\n\n    lr_weight, lr_bias = tape.gradient(current_loss, [linear_model.Weight, linear_model.Bias])\n    linear_model.Weight.assign_sub(lr * lr_weight)\n    linear_model.Bias.assign_sub(lr * lr_bias)\n\u003c/code\u003e\u003c/pre\u003e\n\u003cp\u003eGradientTape를 사용해서 지금 손실을 계산한다.\u003c/p\u003e\n\u003cp\u003e그 손실과 지금 w, b 값을 가지고 경사 하강법의 가중치를 계산해 모델을 학습률과 가중치를 곱해 개선해 나간다.\u003c/p\u003e\n\u003cpre\u003e\u003ccode\u003elinear_model = LinearModel()\nepochs = 1000\n\nepochs_list, losses = [], []\n\nfor epoch_count in range(epochs):\n    real_loss = loss(y, linear_model(x))\n    train(linear_model, x, y, lr=0.0005)\n    epochs_list.append(epoch_count)\n    losses.append(real_loss.numpy())\n    if epoch_count % 100 == 0:\n        print(f\"Epoch count {epoch_count}: Loss value: {real_loss.numpy()}\")\n\nplt.scatter(epochs_list, losses)\nplt.show()\n\u003c/code\u003e\u003c/pre\u003e\n\u003cp\u003e\u003cimg src=\"/assets/images/ml/pandas/Untitled%207.png\" alt=\"assets/images/ml/pandas/Untitled 7.png\" loading=\"lazy\"\u003e\u003c/p\u003e\n\u003cp\u003e결과를 보면\u003c/p\u003e\n\u003cpre\u003e\u003ccode\u003eEpoch count 0: Loss value: 46.01390838623047\nEpoch count 100: Loss value: 4.259484767913818\nEpoch count 200: Loss value: 0.3961729109287262\nEpoch count 300: Loss value: 0.03865921497344971\nEpoch count 400: Loss value: 0.005514294840395451\nEpoch count 500: Loss value: 0.00238317484036088\nEpoch count 600: Loss value: 0.00203123246319592\nEpoch count 700: Loss value: 0.0019384626066312194\nEpoch count 800: Loss value: 0.0018716678023338318\nEpoch count 900: Loss value: 0.0018093619728460908\n\u003c/code\u003e\u003c/pre\u003e\n\u003cp\u003e학습 시킨 모델의 RMSE(평균 제곱근 오차) 를 찍어보면\u003c/p\u003e\n\u003cpre\u003e\u003ccode\u003eRMSE = loss(y, linear_model(x))\nRMSE.numpy()\n==\u003e0.001749184\n\u003c/code\u003e\u003c/pre\u003e\n\u003cp\u003e이제 학습 시킨 모델에 예상 값을 적용해 예측해보자\u003c/p\u003e\n\u003cp\u003e6을 넣으면 7.1 나와야 한다.\u003c/p\u003e\n\u003cpre\u003e\u003ccode\u003evalue = linear_model(6)\nvalue.numpy()\n\n===\u003e array([7.035034], dtype=float32)\n\u003c/code\u003e\u003c/pre\u003e"])</script><script>self.__next_f.push([1,"a:[\"$\",\"article\",null,{\"className\":\"read\",\"children\":[[\"$\",\"div\",null,{\"className\":\"post-head\",\"children\":[[\"$\",\"div\",null,{\"className\":\"meta\",\"children\":[[\"$\",\"time\",null,{\"dateTime\":\"2019-11-26\",\"children\":\"2019.11.26\"}],[[\"$\",\"a\",\"ml\",{\"className\":\"chip\",\"href\":\"/tag/ml/\",\"children\":\"Machine Learning\"}]]]}],[\"$\",\"h1\",null,{\"children\":\"Linear Regression\"}]]}],[\"$\",\"div\",null,{\"className\":\"prose\",\"dangerouslySetInnerHTML\":{\"__html\":\"$15\"}}],\"$L16\"]}]\n"])</script><script>self.__next_f.push([1,"17:\"/_next/static/chunks/2v1tjbwihveo6.js\"\n18:I[81587,[\"$2\",\"$17\"],\"default\"]\n16:[\"$\",\"$L18\",null,{}]\n"])</script><script>self.__next_f.push([1,"d:null\n13:[[\"$\",\"title\",\"0\",{\"children\":\"Linear Regression — Small Batch\"}],[\"$\",\"meta\",\"1\",{\"name\":\"description\",\"content\":\"머신러닝의 Linear Regression\"}],[\"$\",\"link\",\"2\",{\"rel\":\"canonical\",\"href\":\"https://leejigun.github.io/Linear_Regression\"}],[\"$\",\"meta\",\"3\",{\"property\":\"og:title\",\"content\":\"Linear Regression\"}],[\"$\",\"meta\",\"4\",{\"property\":\"og:description\",\"content\":\"머신러닝의 Linear Regression\"}],[\"$\",\"meta\",\"5\",{\"property\":\"og:url\",\"content\":\"https://leejigun.github.io/Linear_Regression\"}],[\"$\",\"meta\",\"6\",{\"property\":\"og:image\",\"content\":\"https://leejigun.github.io/assets/images/ml/Linear_Regression/background.png\"}],[\"$\",\"meta\",\"7\",{\"property\":\"og:type\",\"content\":\"article\"}],[\"$\",\"meta\",\"8\",{\"property\":\"article:published_time\",\"content\":\"2019-11-26\"}],[\"$\",\"meta\",\"9\",{\"name\":\"twitter:card\",\"content\":\"summary_large_image\"}],[\"$\",\"meta\",\"10\",{\"name\":\"twitter:title\",\"content\":\"Linear Regression\"}],[\"$\",\"meta\",\"11\",{\"name\":\"twitter:description\",\"content\":\"머신러닝의 Linear Regression\"}],[\"$\",\"meta\",\"12\",{\"name\":\"twitter:image\",\"content\":\"https://leejigun.github.io/assets/images/ml/Linear_Regression/background.png\"}]]\n"])</script></body></html>
